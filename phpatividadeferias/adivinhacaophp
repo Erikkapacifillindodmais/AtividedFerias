@@ -1,0 +1,127 @@
+<?php 
+
+class guitarra
+{
+    private int $numero;
+    private string $nome;
+    private string $imagem;
+    private string $dica;
+
+    public function __construct(int $numero, string $nome, string $imagem, string $dica)
+
+    {
+        $this->numero = $numero;
+        $this->nome = $nome;
+        $this->imagem = $imagem;
+        $this->dica = $dica;
+    }
+
+    public function getNumero(): int
+    {
+        return $this->numero;
+    }
+
+    public function setNumero(int $numero): void
+    {
+        $this->numero = $numero;
+    }
+
+    public function getNome(): string
+    {
+        return $this->nome;
+    }
+
+    public function setNome(string $nome): void
+    {
+        $this->nome = $nome;
+    }
+
+    public function getImagem(): string
+    {
+        return $this->imagem;
+    }
+
+    public function setImagem(string $imagem): void
+    {
+        $this->imagem = $imagem;
+    }
+
+    public function getDica(): string
+    {
+        return $this->dica;
+    }
+
+    public function setDica(string $dica): void
+    {
+        $this->dica = $dica;
+    }
+
+    public function __toString(): string
+    {
+        return "{$this->numero}). " .
+               "{$this->nome}\n" .
+               "{$this->imagem}\n";
+    }
+}
+
+//array que armazena as guitarras
+
+//usei o file_get_contents para que o codigo ficasse menor e mais facil de ler, file get contents basicamente pega todo conteudo de um arquivo e te permite colocar dentro de uma variavel.
+
+$guitarras = [ 
+
+new guitarra( 1 , "Jazzmaster" , file_get_contents("ascii/Jazzmaster.txt") , "Guitarra associada a Johnny Marr e J.Mascis" ),
+
+new guitarra( 2 , "Telecaster" , file_get_contents("ascii/Telecaster.txt") , "Principal guitarra de Jonny Greenwood do Radiohead" ),
+
+new guitarra( 3 , "SG" , file_get_contents("ascii/SG.txt") , "ACDC e Tony Iommi" ),
+
+new guitarra( 4 , "Stratocaster" , file_get_contents("ascii/Stratocaster.txt") , "Jimi Hendrix" ),
+
+new guitarra( 5 , "Les Paul" , file_get_contents("ascii/LesPaul.txt") , "Jemmie Rhoaden, ou rock classico e post-hardcore" ),
+
+new guitarra( 6 , "Prs Double Cut", file_get_contents("ascii/PrsDoubleCut.txt") ,"Post-Hardcore" ),
+
+new guitarra( 7 , "Flying V" , file_get_contents("ascii/FlyingV.txt") , "Metal, Randy Rhoads" ),
+
+];
+
+//Codigo do jogo
+
+$guitarraSorteada = $guitarras[array_rand($guitarras)];
+
+$r = 0;
+
+$pontos = 100;
+
+do{
+
+    foreach ($guitarras as $a) {
+
+        echo $a."\n";
+
+    }
+
+    echo "Dica: ".$guitarraSorteada -> getDica()."\n";//mostra a dica.
+
+    $r = readline("Qual a guitarra? responda com o numero respequitivo da guitarra.\n");
+
+    //verificacao da resposta.
+
+    if($r == $guitarraSorteada -> getNumero()){ //acertou.
+
+        echo $guitarraSorteada -> getImagem() ."\n você acertou, a guitarra sorteada era uma {$guitarraSorteada-> getNome()}\n Pontução: $pontos";
+
+    } else { //errou.
+
+        echo "errou, tente outra vez";
+
+        $pontos += -10; //Toda vez que você erra perde 10 pontos.
+
+        for ($i=0; $i < 3; $i++) { 
+            echo ".";
+            sleep(1);//sleep para atrasar o tempo de uma tentativa para outra.
+        }
+    }
+
+}while ($r != $guitarraSorteada -> getNumero());
